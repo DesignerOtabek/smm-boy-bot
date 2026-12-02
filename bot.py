@@ -120,9 +120,11 @@ async def main() -> None:
         logger.info("HTTP health/webhook server started on %s:%s", settings.webhook_host, http_port)
 
     railway_domain = (os.getenv("RAILWAY_PUBLIC_DOMAIN") or "").strip()
+    render_url = (os.getenv("RENDER_EXTERNAL_URL") or "").strip().rstrip("/")
     keepalive_url = (
         (os.getenv("KEEPALIVE_URL") or "").strip()
         or (f"https://{railway_domain}/health" if railway_domain else "")
+        or (f"{render_url}/health" if render_url else "")
         or (f"{settings.webhook_base_url.rstrip('/')}/health" if settings.webhook_base_url else "")
     )
     if keepalive_url:
