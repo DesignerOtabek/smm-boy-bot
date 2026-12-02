@@ -1,0 +1,16 @@
+[Unit]
+Description=SMM BOY Telegram Bot (24/7)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/opt/smm_boy_bot
+ExecStart=/opt/smm_boy_bot/.venv/bin/python /opt/smm_boy_bot/bot.py
+Restart=always
+RestartSec=5
+Environment=PYTHONUNBUFFERED=1
+
+[Install]
+WantedBy=multi-user.target
